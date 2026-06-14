@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { Github, Figma, Globe } from "lucide-react";
 
 /**
  * Badge color variants — sesuai desain bento_grid_v2.html
@@ -48,14 +49,29 @@ export function BentoCard({ project, className = "", index }) {
         {/* ── Neon glow bottom ── */}
         <div className="pointer-events-none absolute bottom-0 left-0 right-0 h-16 bg-gradient-to-t from-indigo-400/30 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
 
-        {/* ── Arrow icon (top-right) ── */}
-        <div className="absolute top-5 right-5 flex h-7 w-7 items-center justify-center rounded-md border border-white/[0.07] text-white/25 text-sm transition-all duration-300 group-hover:border-indigo-400/70 group-hover:text-indigo-400/50 group-hover:rotate-45">
-          ↗
-        </div>
-
-        {/* ── Card Index ── */}
-        <div className="mb-2 font-mono text-[10px] tracking-[0.1em] text-white/30">
-          {formattedIndex}{categoryLabel}
+        {/* ── Action Icons (top-right) ── */}
+        <div className="absolute top-5 right-5 flex items-center gap-2.5">
+          {project.github && (
+            <a
+              href={project.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={(e) => {
+                e.preventDefault();
+                window.open(project.github, "_blank");
+              }}
+              className="z-10 flex h-9 w-9 items-center justify-center rounded-lg border border-white/15 bg-white/10 text-white/80 backdrop-blur-sm transition-all duration-300 hover:scale-110 hover:border-indigo-400/80 hover:bg-indigo-500/25 hover:text-indigo-200 hover:shadow-[0_0_15px_rgba(129,140,248,0.5)]"
+            >
+              {project.slug === "disperkim" ? (
+                <Figma size={18} />
+              ) : (
+                <Github size={18} />
+              )}
+            </a>
+          )}
+          <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-white/15 bg-white/10 text-white/80 text-lg backdrop-blur-sm transition-all duration-300 group-hover:scale-110 group-hover:border-indigo-400/80 group-hover:bg-indigo-500/25 group-hover:text-indigo-200 group-hover:rotate-45 group-hover:shadow-[0_0_15px_rgba(129,140,248,0.5)]">
+            ↗
+          </div>
         </div>
 
         {/* ── Badge ── */}
